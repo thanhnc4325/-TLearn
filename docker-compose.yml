@@ -1,0 +1,138 @@
+services:
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: tlearn-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    volumes:
+      - tlearn_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tlearn-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: tlearn-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:${REDIS_PORT}:6379"
+    volumes:
+      - tlearn_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - tlearn-network
+
+  api:
+    build:
+      context: ./backend
+    container_name: tlearn-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+      # Round 17 (DEV only): password-reset messages are written to files in the uploads volume, never e-mailed
+      # (no e-mail provider is configured; choosing one is the owner's decision). Refused by Settings outside development/test.
+      MAIL_TRANSPORT: "${MAIL_TRANSPORT:-local_outbox}"
+      MAIL_OUTBOX_DIR: /app/uploads/dev_mail_outbox
+      FRONTEND_BASE_URL: "${FRONTEND_BASE_URL:-http://localhost:3100}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./backend/tests:/app/tests
+      - tlearn_uploads:/app/uploads
+      # Speaking content catalog source CSVs (SpeakUp export) — read-only,
+      # only ever read by the one-off importer (app/db/import_speaking_content.py),
+      # never by request-handling code.
+      - ./data/speakup:/app/data/speakup:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - tlearn-network
+
+  worker:
+    build:
+      context: ./backend
+      # LOCAL-PRONUNCIATION-PROTOTYPE: only the worker image gets the
+      # ~1.56GB CPU-only ML stack (torch/torchaudio/transformers/
+      # phonemizer) -- the `api` service's build below never passes this
+      # arg, so it stays at its pre-existing image size regardless. Still
+      # gated at runtime by settings.speech_pronunciation_enabled (see
+      # .env.example) even when installed here.
+      # Round 17: opt-in (default false). The pronunciation stack is OFF at runtime on DEV (SPEECH_PRONUNCIATION_ENABLED=false)
+      # and its packages carried unfixed advisories (transformers 4.x <5.0 pin, filelock via torch); build with
+      # INSTALL_PRONUNCIATION=true only when the owner enables the feature (see ROUND17_PYTHON_DEPENDENCY_SECURITY.md).
+      args:
+        INSTALL_PRONUNCIATION: "${INSTALL_PRONUNCIATION:-false}"
+    container_name: tlearn-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+      VOSK_MODEL_PATH: /app/vosk-model
+    volumes:
+      - ./backend/app:/app/app
+      - tlearn_uploads:/app/uploads
+      - tlearn_vosk_models:/app/vosk-model:ro
+      # Hugging Face / torch model cache -- persists the pronunciation
+      # models across container restarts (Stage 1 measured a ~45s-100s
+      # reload cost otherwise; see SPEAKING_STAGE1_FEASIBILITY_REPORT.md).
+      # Empty/unused entirely while the feature flag is off.
+      - tlearn_pronunciation_model_cache:/root/.cache/huggingface
+      - tlearn_pronunciation_torch_cache:/root/.cache/torch
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: arq app.workers.worker.WorkerSettings
+    networks:
+      - tlearn-network
+
+volumes:
+  tlearn_postgres_data:
+    name: tlearn_postgres_data
+
+  tlearn_redis_data:
+    name: tlearn_redis_data
+
+  tlearn_uploads:
+    name: tlearn_uploads
+
+  tlearn_vosk_models:
+    name: tlearn_vosk_models
+
+  tlearn_pronunciation_model_cache:
+    name: tlearn_pronunciation_model_cache
+
+  tlearn_pronunciation_torch_cache:
+    name: tlearn_pronunciation_torch_cache
+
+networks:
+  tlearn-network:
+    name: tlearn-network
+    driver: bridge

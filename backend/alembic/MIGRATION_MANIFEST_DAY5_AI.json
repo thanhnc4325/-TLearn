@@ -1,0 +1,43 @@
+{
+ "manifest_format_version": 1,
+ "created": "2026-11-12 20:40:33 +0700",
+ "signature": {
+  "status": "UNSIGNED",
+  "reason": "the repository has no signing mechanism (no key management, no detached signatures); the STAGE3 manifests are plain SHA-256 lists. Nothing here proves authorship; it detects modification only.",
+  "proposal": "sign this file (or its .sha256) with a project-owned key under a separately approved procedure, e.g. a detached signature kept outside the repository"
+ },
+ "migrations": [
+  {
+   "revision": "i0e5f7a9c1d3",
+   "down_revision": "h9d4f6b8c3e5a",
+   "filename": "versions/i0e5f7a9c1d3_ai_training_core.py",
+   "sha256": "762bd4a988d884064e8746c1ddf8e1f55f6a37ffb8d5b5e66b10e9231a8eba1c"
+  },
+  {
+   "revision": "j1f6a8b0d2e4",
+   "down_revision": "i0e5f7a9c1d3",
+   "filename": "versions/j1f6a8b0d2e4_ai_training_job_lineage.py",
+   "sha256": "cfb6c194ec937a548d7c08de0ce82324edd4e5da38513fb5dec5f44a84a78761"
+  }
+ ],
+ "schema_artifacts_verified_by_test": {
+  "backend/app/models/ai_registry.py": "aca77888d887da2019839ac1d96b412409f3f110814f9285670ed5b33554ad77",
+  "backend/app/models/ai_training.py": "bc159eba5a54e31382bc931dc7613b7eb583d15e8145fac115833f401fc2b7f8"
+ },
+ "informational_evidence_snapshot": {
+  "original_pre_remediation": {
+   "i0e5f7a9c1d3_ai_training_core.py": "669cb264b12dcea49cc96f96df315eb96ceac5098d9d447c268a8e6266d83be5",
+   "j1f6a8b0d2e4_ai_training_job_lineage.py": "0317b2792a72e940907c432395edc41edd41a62f8739ca68ec8b371118e864c0"
+  },
+  "schema_head_remediated.sql": "d46d1decc274790676678c8b44b2e14ba0225d2aac95bc0f6785de5fd12796fb",
+  "tests": {
+   "backend/tests/unit/test_migration_chain_ai.py": "e10800431bcbc9531cf846280d9d1da107089a7f36d91e496d76bcc2b8596cb0",
+   "backend/tests/integration/test_ai_migration_remediation_pg.py": "f8e3773b07f82fd95fbadf700d190e1e89dc46c14142309bf7388e8c3565cae2"
+  }
+ },
+ "depends_on_signed_manifest": {
+  "file": "MIGRATION_MANIFEST_STAGE3_3.sha256",
+  "covers": "a1c4e9d27b30 .. h9d4f6b8c3e5a and env.py",
+  "sha256": "0ba3b8a6c460f568abf41683cc83e120b290e006afd79ebac9c31253a9d39de5"
+ }
+}

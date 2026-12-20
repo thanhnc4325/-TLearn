@@ -1,0 +1,23 @@
+{
+ "manifest_format_version": 2,
+ "hash_basis": "lf-canonical-source-bytes",
+ "hash_basis_note": "SHA-256 over file bytes after replacing CRLF/CR by LF. Raw working-tree bytes are NOT used (they depend on core.autocrlf).",
+ "created": "2026-11-13 14:00:06 +0700",
+ "scope": "Day 5M migration k2g7b9d1e4f6 only (Option C: i0e5/j1f6 untouched)",
+ "builds_on": [
+  "MIGRATION_MANIFEST_DAY5C_AI.json (i0e5f7a9c1d3, j1f6a8b0d2e4)",
+  "MIGRATION_MANIFEST_DAY5M_BASE18.json (revisions 1-18)"
+ ],
+ "signature": {
+  "status": "UNSIGNED",
+  "reason": "the repository has no signing mechanism. This manifest detects modification only; it proves nothing about authorship."
+ },
+ "migrations": [
+  {
+   "revision": "k2g7b9d1e4f6",
+   "down_revision": "j1f6a8b0d2e4",
+   "filename": "versions/k2g7b9d1e4f6_ai_bootstrap_authorization_and_baseline_freeze.py",
+   "sha256": "f2e68d63de24e27f71956bfd008ad8042a0ea4cbd358c7165be88c1d7c1d499e"
+  }
+ ]
+}

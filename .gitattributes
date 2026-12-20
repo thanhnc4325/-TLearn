@@ -1,0 +1,9 @@
+# Day 5C (F-07): migration sources and their manifests are stored and checked out with LF on every platform, so that the
+# SHA-256 manifests (hash_basis = lf-canonical-source-bytes) are reproducible on Windows (core.autocrlf=true) and Linux.
+# Scoped on purpose: nothing else in the repository is affected. NOT staged or committed by the Day 5C task.
+backend/alembic/versions/*.py          text eol=lf
+# Day 5M (A4): a1c4e9d27b30 is the only migration stored with CRLF line endings; its raw bytes are what the STAGE3_2/STAGE3_3 manifests hash.
+# This later, more specific line overrides the rule above: '-text' = no line-ending conversion, so every clone keeps the original bytes (sha256 032fdfb6a342...).
+backend/alembic/versions/a1c4e9d27b30_add_model_registry.py   -text
+backend/alembic/MIGRATION_MANIFEST_*   text eol=lf
+backend/alembic/env.py                 text eol=lf

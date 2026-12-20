@@ -1,0 +1,57 @@
+# Secret-scanner configuration for TLearn (for gitleaks, if installed; scripts/secret_scan.py is the dependency-free fallback).
+# Placeholders in *.example files and clearly marked throw-away test values are allowed; everything else that looks like a credential is a finding.
+# Master 4.3 review: the password-assignment rule now requires a QUOTED LITERAL (it used to fire on code such as `password = payload.password`, 12 times in backend/app alone),
+# and the documented throw-away values of the isolated scratch stacks are allowlisted by their fixed prefixes. Nothing else is silenced.
+title = "TLearn secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tlearn-db-url-with-password"
+description = "Database or cache URL that embeds a password"
+regex = '''(?i)\b(?:postgres(?:ql)?(?:\+[a-z0-9]+)?|redis|mysql)://[^:/\s@'"`]+:([^@\s'"`${}<>]{6,})@'''
+secretGroup = 1
+tags = ["database", "tlearn"]
+
+[[rules]]
+id = "tlearn-password-assignment"
+description = "Literal *_PASSWORD / *_SECRET assignment (a quoted literal value, not a variable or a function call)"
+regex = '''(?i)\b[a-z0-9_]*(?:password|passwd|secret)[a-z0-9_]*\s*[:=]\s*['"]([^\s'"#${}<>()\[\]]{8,})['"]'''
+secretGroup = 1
+tags = ["password", "tlearn"]
+
+[rules.allowlist]
+description = "documented throw-away values of the isolated scratch/UAT stacks and unit-test dummies"
+regexes = [
+  '''scratch-only-[A-Za-z0-9-]+''',
+  '''import-check-only-[A-Za-z0-9-]+''',
+  '''migration-only-not-used-[A-Za-z0-9-]+''',
+]
+paths = [
+  '''(^|/)tests/''',
+]
+
+[[allowlists]]
+description = "templates and scanner self-references"
+paths = [
+  '''\.example$''',
+  '''\.gitleaks\.toml$''',
+  '''scripts/secret_scan\.py$''',
+]
+regexes = [
+  '''__GENERATED__''',
+  '''<redacted>''',
+]
+
+# Entropy-based "generic-api-key" fires on identifiers and on dummy values in unit tests. Two narrow exceptions, both only for that one rule:
+[[allowlists]]
+description = "unit tests use dummy credentials by nature (the custom password and DB-URL rules above still apply to everything outside tests/)"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)tests/''']
+
+[[allowlists]]
+description = "model identifiers such as model_key=\"qwen3-1.7b-lora\" are not credentials"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''model_key\s*=\s*["'][A-Za-z0-9._:-]+["']''']

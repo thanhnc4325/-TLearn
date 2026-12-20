@@ -1,0 +1,29 @@
+{
+ "manifest_format_version": 2,
+ "hash_basis": "lf-canonical-source-bytes",
+ "hash_basis_note": "SHA-256 over file bytes after replacing CRLF/CR by LF. Raw working-tree bytes are NOT used (they depend on core.autocrlf).",
+ "created": "2026-11-12 21:51:45 +0700",
+ "supersedes_for_audit_only": "MIGRATION_MANIFEST_DAY5_AI.json (format 1, raw bytes, covers the Day-5 version of the two files; kept unchanged)",
+ "signature": {
+  "status": "UNSIGNED",
+  "reason": "the repository has no signing mechanism (no key management, no detached signatures). This manifest detects modification only; it proves nothing about authorship."
+ },
+ "migrations": [
+  {
+   "revision": "i0e5f7a9c1d3",
+   "down_revision": "h9d4f6b8c3e5a",
+   "filename": "versions/i0e5f7a9c1d3_ai_training_core.py",
+   "sha256": "38eda39417349ab90ed90b3e8b2e2c90853bd5cd538c1eaa5254ef6f3aeeb6dc"
+  },
+  {
+   "revision": "j1f6a8b0d2e4",
+   "down_revision": "i0e5f7a9c1d3",
+   "filename": "versions/j1f6a8b0d2e4_ai_training_job_lineage.py",
+   "sha256": "806eaebbe2c0da85814148c971d0ac8f286ff8127bc241a6cb4a1040e573c4a2"
+  }
+ ],
+ "schema_artifacts_verified_by_test": {
+  "backend/app/models/ai_registry.py": "30dd9143a78c20d6b03abcb8851fc0ab09577820d760dfba859bd0840984f2d9",
+  "backend/app/models/ai_training.py": "a1e62e7a1024f8b5b454495ab65fee1b4ca6933203153da5a89cf16a196d48d6"
+ }
+}

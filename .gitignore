@@ -1,0 +1,93 @@
+# Environment / secrets (never commit real values)
+.env
+.env.*
+!.env.example
+**/.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js / frontend build
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+/env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime uploads, user data & media
+backend/uploads/*
+!backend/uploads/.gitkeep
+data/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.webm
+*.mp4
+
+# Backups, DB dumps & archives
+backups/
+*.dump
+*.pgdump
+*.dmp
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.rdb
+*.sqlite
+*.sqlite3
+*.db
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# ML model weights & caches (users download models separately)
+vosk-model/
+**/hf_cache/
+**/torch_cache/
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.bin
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

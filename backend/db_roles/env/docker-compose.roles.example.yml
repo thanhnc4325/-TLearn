@@ -1,0 +1,18 @@
+# Day 5M PROPOSAL, NOT APPLIED. docker-compose.yml was NOT edited and no running container was recreated.
+# Shows how the three environment files would be wired once the owner approves the role split for an environment (see backend/db_roles/README.md).
+# Use as: docker compose -f docker-compose.yml -f backend/db_roles/env/docker-compose.roles.example.yml ...   (after `.env.postgres`, `.env.app`, `.env.migrator` exist)
+services:
+  postgres:
+    env_file: [.env.postgres]          # break-glass superuser lives ONLY here (POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB)
+  api:
+    env_file: [.env.app]               # tl_app only: no POSTGRES_*, no tl_owner / tl_migrator / break-glass credential
+    environment: { POSTGRES_USER: "", POSTGRES_PASSWORD: "" }   # explicit blanks so nothing is inherited from the shell
+  worker:
+    env_file: [.env.app]
+    environment: { POSTGRES_USER: "", POSTGRES_PASSWORD: "" }
+  migrator:                            # one-off: docker compose run --rm migrator alembic upgrade head
+    build: { context: ./backend }
+    env_file: [.env.migrator]          # tl_migrator (acts as tl_owner); never part of a long-running service
+    volumes: ["./backend/alembic:/app/alembic:ro", "./backend/app:/app/app:ro"]
+    profiles: ["migrate"]
+    networks: [tlearn-network]

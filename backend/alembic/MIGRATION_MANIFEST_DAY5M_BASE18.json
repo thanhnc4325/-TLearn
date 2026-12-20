@@ -1,0 +1,320 @@
+{
+ "manifest_format_version": 2,
+ "hash_basis": "lf-canonical-source-bytes",
+ "hash_basis_note": "SHA-256 over file bytes after replacing CRLF/CR by LF. Raw working-tree bytes are NOT used (they depend on core.autocrlf).",
+ "created": "2026-11-13 13:27:37 +0700",
+ "scope": "alembic revisions 1-18 (68a98e8f3d24 .. h9d4f6b8c3e5a); revisions 19-20 are covered by MIGRATION_MANIFEST_DAY5C_AI.json and not repeated",
+ "supersedes_for_audit_only": "none; MIGRATION_MANIFEST_STAGE3_2/STAGE3_3 (raw bytes, revisions 11-18) and Day 5 snapshot remain valid history and are unchanged",
+ "signature": {
+  "status": "UNSIGNED",
+  "reason": "the repository has no signing mechanism. This manifest detects modification only; it proves nothing about authorship."
+ },
+ "migrations": [
+  {
+   "revision": "68a98e8f3d24",
+   "down_revision": null,
+   "filename": "versions/68a98e8f3d24_enable_pgvector_extension.py",
+   "sha256": "d4b0b4134c84556295e4287a9bf6e5bd67bf918945a342444d01c55c74a4dacd",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/68a98e8f3d24_enable_pgvector_extension.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "git-HEAD",
+     "commit": "9d2b91c",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "d25f848c55d4",
+   "down_revision": "68a98e8f3d24",
+   "filename": "versions/d25f848c55d4_initial_schema.py",
+   "sha256": "008af96fcb77dcc3a93eb34d340d87bbab837f30674580a5da73fd744600479f",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/d25f848c55d4_initial_schema.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "git-HEAD",
+     "commit": "9d2b91c",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "7c158c889d78",
+   "down_revision": "d25f848c55d4",
+   "filename": "versions/7c158c889d78_lowercase_enum_labels.py",
+   "sha256": "192178101e0ed1e1d79a8f5a2049c9d2566187bc83775882b4b1f2638868ab74",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/7c158c889d78_lowercase_enum_labels.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "git-HEAD",
+     "commit": "9d2b91c",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "f52382373918",
+   "down_revision": "7c158c889d78",
+   "filename": "versions/f52382373918_add_speaking_submissions.py",
+   "sha256": "5d61543c68dfe735636e92fee605e3e0a3c859255584ae054dbac8947e696af7",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/f52382373918_add_speaking_submissions.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "git-HEAD",
+     "commit": "9d2b91c",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "0b5f720db72b",
+   "down_revision": "f52382373918",
+   "filename": "versions/0b5f720db72b_add_chunk_embeddings_table.py",
+   "sha256": "863267ca4cd6a59f9a8d1657977935cb521ba5ddeed888318d6219bfe681d68a",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/0b5f720db72b_add_chunk_embeddings_table.py",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "a8d137429df3",
+   "down_revision": "0b5f720db72b",
+   "filename": "versions/a8d137429df3_slide_chunks_embedding_nullable.py",
+   "sha256": "3ec43379d8d38603f36b521fba197f8327ed860211ef59accf39f637b7665d57",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/a8d137429df3_slide_chunks_embedding_nullable.py",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "951e7a9f235d",
+   "down_revision": "a8d137429df3",
+   "filename": "versions/951e7a9f235d_add_speaking_content_catalog.py",
+   "sha256": "a88900b6fa575d2b9d34661824a71d2fd62f765dcff91a49d8557d6102bebb22",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/951e7a9f235d_add_speaking_content_catalog.py",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "14070d363a04",
+   "down_revision": "951e7a9f235d",
+   "filename": "versions/14070d363a04_add_speaking_conversation_sessions_and_.py",
+   "sha256": "95230319d8c865690f4b96c16e569b1cf65275c1b257a8b583604774207dba52",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/14070d363a04_add_speaking_conversation_sessions_and_.py",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "3cad369bd6b9",
+   "down_revision": "14070d363a04",
+   "filename": "versions/3cad369bd6b9_add_speaking_session_evaluation_columns.py",
+   "sha256": "b7b5c23d07a7b0a13a980a60b2ce50bfbb9bb8e831225cde90001fd712e2945f",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/3cad369bd6b9_add_speaking_session_evaluation_columns.py",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "674606aceb82",
+   "down_revision": "3cad369bd6b9",
+   "filename": "versions/674606aceb82_add_account_status_to_users.py",
+   "sha256": "bc55d5bf9de4f3a2b977255214700686fe49387b425fface80c10cd546d3b1fe",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/674606aceb82_add_account_status_to_users.py",
+     "lf_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "a1c4e9d27b30",
+   "down_revision": "674606aceb82",
+   "filename": "versions/a1c4e9d27b30_add_model_registry.py",
+   "sha256": "3091dc70ca444de59305c29a1e91e9562888ec2df099a2599d3570096a83f13e",
+   "line_endings": "CRLF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/a1c4e9d27b30_add_model_registry.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ],
+   "raw_sha256": "032fdfb6a3427d5bcd42e4f39a01ad4f06572f36d400ea9e32b09ee9ec6dae81",
+   "note": "stored with CRLF; .gitattributes marks this file -text so the bytes are preserved; raw_sha256 is what the STAGE3 manifests list"
+  },
+  {
+   "revision": "b3e8c1f45d92",
+   "down_revision": "a1c4e9d27b30",
+   "filename": "versions/b3e8c1f45d92_add_training_data_core.py",
+   "sha256": "d44a17e82d0c73a56207b0e87d659da47b29be51e06ce7d6efa42fef8582f5f7",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/b3e8c1f45d92_add_training_data_core.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "c4d9a2e6b715",
+   "down_revision": "b3e8c1f45d92",
+   "filename": "versions/c4d9a2e6b715_add_external_dataset_import.py",
+   "sha256": "be31743445c20ebe388c8fdfceae326d134cd5ff6821317198924c24c95f0112",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/c4d9a2e6b715_add_external_dataset_import.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "d5b3e7a91c26",
+   "down_revision": "c4d9a2e6b715",
+   "filename": "versions/d5b3e7a91c26_add_teacher_training_tasks.py",
+   "sha256": "0b1096633b33ed280841f179eecef96412067848152c458ff73f020db5e6d5e7",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/d5b3e7a91c26_add_teacher_training_tasks.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "e6c4f8b02d37",
+   "down_revision": "d5b3e7a91c26",
+   "filename": "versions/e6c4f8b02d37_add_registry_audit_logs.py",
+   "sha256": "0e6dd7e2711c95126a531791844d7d12861d796c28875075cf28d8c64096967c",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/e6c4f8b02d37_add_registry_audit_logs.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "f7a1c3d5e8b9",
+   "down_revision": "e6c4f8b02d37",
+   "filename": "versions/f7a1c3d5e8b9_add_training_review_claims.py",
+   "sha256": "e2ba4314a8c0f14fd1c8ade7c867c1d7d1902983ecc906fd818edf75278afa2c",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/f7a1c3d5e8b9_add_training_review_claims.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "g8c3e5a7b2d4",
+   "down_revision": "f7a1c3d5e8b9",
+   "filename": "versions/g8c3e5a7b2d4_claim_expiry_and_claim_events.py",
+   "sha256": "0750284b9299f3d024c7c6e807c8eba223d35ae3a5463e287a5d17d06bc0d92f",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/g8c3e5a7b2d4_claim_expiry_and_claim_events.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  },
+  {
+   "revision": "h9d4f6b8c3e5a",
+   "down_revision": "g8c3e5a7b2d4",
+   "filename": "versions/h9d4f6b8c3e5a_machine_transcripts.py",
+   "sha256": "507fa18a9b50d3126531e18d75532a1242ace0ea8b991b686b8adf49000a36d4",
+   "line_endings": "LF",
+   "baseline_sources": [
+    {
+     "source": "day5-migration-snapshot",
+     "path": "training/evidence/day5_migration/migration_files_snapshot/versions/h9d4f6b8c3e5a_machine_transcripts.py",
+     "lf_sha256_equal": true
+    },
+    {
+     "source": "MIGRATION_MANIFEST_STAGE3_2+STAGE3_3 (raw bytes)",
+     "raw_sha256_equal": true
+    }
+   ]
+  }
+ ]
+}

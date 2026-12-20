@@ -1,0 +1,11 @@
+# Dev-only override (master2): the API and worker connect as the least-privilege role tl_app instead of the PostgreSQL superuser.
+# Usage:  TL_APP_PW=<tl_app password> docker compose -f docker-compose.yml -f docker-compose.dev-roles.yml up -d --no-deps api worker
+# Roll back: run the same command WITHOUT this file (the old superuser role `tlearn` and its grants are untouched).
+# The password is read from the shell environment at run time; it is never stored in this file.
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql+asyncpg://tl_app:${TL_APP_PW:?set TL_APP_PW}@postgres:5432/${POSTGRES_DB}
+  worker:
+    environment:
+      DATABASE_URL: postgresql+asyncpg://tl_app:${TL_APP_PW:?set TL_APP_PW}@postgres:5432/${POSTGRES_DB}

@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+# Hardened RUNTIME image candidate (Master 4.1 Phase A4). Does NOT replace backend/Dockerfile (the development image that docker-compose builds).
+#   * base image pinned by DIGEST (python:3.11-slim as resolved on 2026-11-15, Debian 13 "trixie") - rebuilds no longer drift with the floating tag
+#   * multi-stage: build tools (build-essential) exist only in the build stage; the runtime image has none
+#   * no `dev` extra (pytest, ruff, mypy, faker, aiosqlite ...) and no `google-genai` (imported only by tests; see pyproject.toml `legacy-providers`)
+#   * `openai` stays: app/services/ai/embedding_config.py imports openai_embedding_provider at module level, so the API cannot start without it
+#   * pronunciation stack (torch/torchaudio/transformers/phonemizer) is NOT installed by default: `--build-arg INSTALL_PRONUNCIATION=true` adds it with the SAME pins as before
+#     (torch 2.5.1 / transformers 4.57.6 carry known advisories - this image is NOT free of known vulnerabilities either way)
+#   * kept: PyJWT, setuptools >= 84.1.0, ffmpeg + espeak-ng (speaking), libglib (PyMuPDF), Vosk, same layout as the dev image (/app, editable install)
+# Build:  docker build -f backend/Dockerfile.runtime -t tlearn-api:<unique-tag> backend
+ARG PYTHON_BASE=python:3.11-slim@sha256:b7a9e5f6a93d6d4a31f129bbd4bdee69efccb6ded0fb230d78aafaf37af98377
+
+FROM ${PYTHON_BASE} AS build
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+COPY . .
+ARG INSTALL_PRONUNCIATION=false
+RUN pip install --upgrade pip "setuptools>=84.1.0" \
+ && pip install -e . \
+ && if [ "$INSTALL_PRONUNCIATION" = "true" ]; then pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[pronunciation]"; fi
+
+FROM ${PYTHON_BASE} AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+# libglib for PyMuPDF; ffmpeg normalizes speaking-submission audio for Vosk; espeak-ng is the speaking TTS engine (GPL-3.0, invoked only as an external subprocess)
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 ffmpeg espeak-ng && rm -rf /var/lib/apt/lists/*
+# the base layer carries setuptools/pip metadata of its own (setuptools 79.0.1): upgrade them HERE first so that no stale *.dist-info survives next to the files copied from the build stage
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=84.1.0"
+COPY --from=build /usr/local /usr/local
+COPY . .
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

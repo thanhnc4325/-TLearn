@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/*
+ * TLearn design tokens (mint/green brand palette).
+ *
+ * Rather than renaming every `bg-indigo-*`/`text-slate-*` utility across
+ * the app (the previous brand scale), the `indigo` and `slate` Tailwind
+ * color scales are redefined here to the new palette. Tailwind v4 lets
+ * `@theme` override any built-in color step by name, so every existing
+ * `indigo-*`/`slate-*` utility anywhere in the codebase picks up the new
+ * values automatically -- this is the "shared design token" referenced by
+ * every component (Button, Card, Input, Badge, Navbar, and every page),
+ * not a one-off recoloring of any single screen.
+ *
+ * `indigo` = primary brand green (anchors: 600 = #17664F "Primary green",
+ * 800 = #103F35 "Dark green", both exactly the requested reference values).
+ * `slate`  = neutral surface/text scale, warmed toward the same green hue
+ * (anchors: 50 = #F3F8F5 page background, 200 = #D9E6DE border,
+ * 500 = #71827A secondary text, 900 = #183D34 main text).
+ *
+ * Semantic status colors (red/emerald/amber/sky, used for
+ * destructive/success/warning/info states) are intentionally left
+ * untouched -- they carry meaning independent of brand identity.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Primary brand scale (was Tailwind's default indigo). */
+  --color-indigo-50: #eaf5ef;
+  --color-indigo-100: #e5f2ea;
+  --color-indigo-200: #d9e6de;
+  --color-indigo-300: #b9d4c4;
+  --color-indigo-400: #7fb098;
+  --color-indigo-500: #3d8468;
+  --color-indigo-600: #17664f;
+  --color-indigo-700: #135a46;
+  --color-indigo-800: #103f35;
+  --color-indigo-900: #0c2f28;
+  --color-indigo-950: #081f1a;
+
+  /* Neutral surface/text scale (was Tailwind's default slate). */
+  --color-slate-50: #f3f8f5;
+  --color-slate-100: #e9f1ec;
+  --color-slate-200: #d9e6de;
+  --color-slate-300: #c3d2c9;
+  --color-slate-400: #9db0a6;
+  --color-slate-500: #71827a;
+  --color-slate-600: #5a6d64;
+  --color-slate-700: #44554e;
+  --color-slate-800: #2c3a34;
+  --color-slate-900: #183d34;
+  --color-slate-950: #0e2420;
+
+  /* Control/card radii -- input & button land in the requested 9-11px
+     range (rounded-md/rounded-lg), cards in 16-20px (rounded-xl/2xl). */
+  --radius-md: 0.625rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.25rem;
+
+  /*
+   * Base spacing unit -- Tailwind v4 derives EVERY numeric spacing utility
+   * (p-*, m-*, gap-*, h-*, w-* and friends) from this single token via
+   * `calc(var(--spacing) * N)` -- confirmed by inspecting the actual
+   * compiled CSS (`.h-9 { height: calc(var(--spacing) * 9); }`), not
+   * assumed. This is deliberately the single biggest lever for "the whole
+   * UI feels small": a 20% bump here makes the Button/Input component's
+   * own `h-9` (36px -> 43.2px, already close to a 44px touch target),
+   * Navbar's `h-16` (64px -> 76.8px), every Card's `p-6` (24px -> 28.8px),
+   * and every page's `gap-*`/icon size (`h-4`/`h-5` on lucide icons) grow
+   * together, proportionally, with zero per-component edits -- rather
+   * than hand-tuning hundreds of individual height/padding/gap call
+   * sites across every page.
+   */
+  --spacing: 0.3rem;
+
+  /* Container/max-width scale -- widens the content-area ceiling on pages
+     that were visibly bunched into a narrow column (assignment/speaking
+     detail pages at max-w-4xl, the two-column Speaking practice layout at
+     max-w-5xl/6xl) without touching the already-generous max-w-7xl app
+     shell, and without widening max-w-md/lg far enough to risk dialog or
+     login-form overflow (Dialog's max-w-lg is still `w-full`-capped, so a
+     modest ceiling increase cannot overflow a narrow viewport). */
+  --container-md: 31rem;
+  --container-lg: 36rem;
+  --container-xl: 40rem;
+  --container-2xl: 46rem;
+  --container-3xl: 53rem;
+  --container-4xl: 62rem;
+  --container-5xl: 68rem;
+  /* 6xl (72rem/1152px) and 7xl (80rem/1280px) are left at Tailwind's own
+     defaults -- already the widest steps, used by the Navbar/page shells,
+     and pushing them further would outgrow 7xl and invert the scale. */
+
+  /*
+   * Typography scale.
+   *
+   * Audited against actual usage first (223 call sites of text-xs, 101 of
+   * text-sm across the app) before touching anything: most existing size
+   * steps already land inside the requested ranges at their Tailwind
+   * default pixel values (text-xs=12px label/badge target 11-13px,
+   * text-sm=14px body-secondary target 13-15px, text-base=16px
+   * body-primary target 15-17px, text-xl/2xl=20/24px section-title target
+   * 20-24px, text-2xl/3xl=24/30px card-title target 24-30px,
+   * text-6xl=60px hero target 56-64px) -- so only line-height is nudged on
+   * those, and only `--text-4xl` is resized, to close the one real gap:
+   * the "page title" target (40-48px) sat between text-4xl's default 36px
+   * and text-5xl's 48px.
+   *
+   * Line-heights are kept on the LOOSER side of each requested range
+   * deliberately: Vietnamese diacritics (dấu) sit above/below the base
+   * glyph and can visually clip under an aggressively tight line-height,
+   * so large headings land around a 1.08-1.15 ratio rather than the
+   * requested range's tightest end (0.98), and body copy is set to ~1.6
+   * rather than capped at 1.5.
+   *
+   * `--text-xs` resized from 12px to 13px: it now also carries the ~96
+   * former `text-[9px]`/`text-[10px]`/`text-[11px]` micro-labels that were
+   * consolidated into it across the app (badges, meta lines, nav
+   * sub-labels) -- those were clearly under the "nhãn nhỏ" 12-14px target,
+   * and 12px alone was already the bottom edge of that range even before
+   * absorbing them.
+   *
+   * `--text-xs` resized again, 13px -> 15px: a later pass asked for the
+   * smallest tier specifically to grow 2 steps, with a worked example of
+   * "12-13px -> 15-16px" -- 323 call sites across the app (badges, card
+   * metadata, nav/footer secondary text, captions, placeholders) all key
+   * off this one token, confirmed by grepping every `text-xs` usage
+   * before touching it, exactly to avoid the "unintended effects
+   * elsewhere" this token carries the most risk of. `--text-sm` (14px) is
+   * deliberately NOT moved to stay under it: nothing currently reads
+   * `text-xs` and `text-sm` side by side expecting a strict size
+   * ordering between them (confirmed by sampling the badge/metadata/card
+   * call sites), and bumping every "chữ đã nhỏ nhưng không nhỏ nhất" tier
+   * in lockstep is exactly what this task asked NOT to do.
+   *
+   * `--text-xs` nudged once more, 15px -> 15.5px. line-height left as-is
+   * (1.375rem/22px): its ratio only moves from ~1.467 to ~1.419 at the
+   * new size, nowhere near tight enough to need a change. The Navbar
+   * logo's own tagline ("ENGLISH LMS & AI MENTOR") is explicitly excluded
+   * from this bump -- see Navbar.tsx, which locks that one span to the
+   * pre-bump 15px/22px pair with an arbitrary value instead of `text-xs`,
+   * so it keeps rendering exactly as before while every other `text-xs`
+   * call site (still 323 of them) picks up the new size.
+   */
+  --text-xs: 0.96875rem;
+  --text-xs--line-height: 1.375rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.6rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.85rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.1rem;
+  /* Resized: was 2.25rem/36px, now 2.5rem/40px, to land inside the
+     40-48px "page title" target instead of just under it. */
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1.08;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1.08;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Was hardcoded to "Arial, Helvetica, sans-serif" -- an unlayered rule,
+     which in CSS cascade order wins over Tailwind's own `font-sans`
+     utility class (already applied on <body> in layout.tsx) regardless of
+     source order, since Tailwind's utilities are emitted inside a
+     @layer. That silently discarded the Geist font actually being loaded
+     via next/font -- confirmed by inspecting computed styles were never
+     reaching Geist. Fixed to reference the same --font-sans token Tailwind's
+     own `font-sans` utility resolves to, so both agree. */
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}

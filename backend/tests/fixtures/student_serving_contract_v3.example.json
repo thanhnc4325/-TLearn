@@ -1,0 +1,55 @@
+{
+  "_status": "DESIGN EXAMPLE - NOT REGISTERED, NOT ACTIVE, NOT PRODUCTION DATA. Built only from verified manifests/evidence of the Day 3 run (job 53f54518). Values are pinned by tests/unit/test_serving_contract_design.py so drift is detected.",
+  "contract_version": 1,
+  "baseline": {
+    "role": "production baseline (unchanged)",
+    "ollama_tag": "qwen3:8b",
+    "ollama_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt_profile": "production_long",
+    "system_prompt_template_sha256": "5d18adb09ecfff7a73bc8e7ba07de8c6501232d9aa7f02380a7891d2c31e27a7",
+    "prompt_builder": "speaking_evaluation_service.SYSTEM_PROMPT_TEMPLATE (system) + transcript (user)",
+    "output_schema": {"id": "SpeakingEvaluationModelOutput", "canonical_sha256": "3d37db50fb1fa8f460cddda45e5555ad5caae0e464c6503689bd3dda2dcfc2a9"},
+    "generation": {"options": null, "think": false, "note": "provider sends no options today (Ollama defaults)"},
+    "declared_tasks": ["tutor_chat", "writing_grading", "speaking_submission_eval", "speaking_partner"]
+  },
+  "student": {
+    "model": {"key": "tlearn-speaking-student", "model_type": "fine_tuned", "base_model": {"ref": "Qwen/Qwen3-1.7B", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"}},
+    "version": {
+      "version_label": "student-v3",
+      "provider": "ollama",
+      "origin": "training_output",
+      "artifact_ref": "tlearn-student-v3",
+      "artifact_digest": "775d27be0bf9e37312836bee97a6603f0bd2e7b86891432b9f52675e70a75ee2",
+      "artifact_digest_meaning": "Ollama manifest digest of the model imported in the ISOLATED Ollama; the production Ollama digest must be re-verified at registration",
+      "artifact_sha256": "efd234b0729d9158446adc2346ec23ac2cfcfa0b0430529abca62f88f83ff4ee",
+      "artifact_sha256_meaning": "SHA-256 of tlearn-student-v3-f16.gguf",
+      "merged_safetensors_sha256": "73f116f74f9160077049a0c77451e81a13c463768e035909e42c2bfbda05afd6",
+      "modelfile_sha256": "cb76bdc71fb0c7e313d760a28051930bd18297d114e29d775b79754fa72d52c2",
+      "training_run_ref": "53f54518-22ff-49ea-bf0a-5ba21b82c371",
+      "dataset_version_ref": "ce34a17f-8fbf-42b0-a36b-9570b3a683ef",
+      "dataset_sha256": "ae1ca748233858e1fd7c2c38b9729e6a47aa3115e302e18e936953c9ca7ba39b",
+      "train_config_sha256": "4b225044628a86db48bd003f47bd47b66b5b8ae0db77a1e8d877335c748e0ee4",
+      "declared_tasks": ["speaking_submission_eval"]
+    },
+    "serving_contract": {
+      "prompt_profile": "compact_v2",
+      "system_prompt_sha256": "9b4f1d2cc646149630530a5349f4c239e3c365fb802b87989963d21156095f3d",
+      "user_message_template": "Topic: {topic}\nTranscript: {transcript}",
+      "target_serialization": "serving_sorted_v1",
+      "output_schema": {"id": "SpeakingEvaluationModelOutput", "canonical_sha256": "3d37db50fb1fa8f460cddda45e5555ad5caae0e464c6503689bd3dda2dcfc2a9"},
+      "validator": "speaking_evaluation_service.SpeakingEvaluationModelOutput (unchanged)",
+      "generation": {"temperature": 0, "seed": 1, "num_predict": 1500, "think": false, "format": "json_schema (production structured output)"},
+      "validated_with_exactly_this_generation_config": true
+    },
+    "evaluation_evidence": {
+      "run_dir": "training/evidence/val_gate/runs/v3_compact_v2_student",
+      "metrics_sha256": "f4708164a5a64965e85906af501772ad6156b903508ee0e4f6cba2495ab45ea9",
+      "validator_pass": "30/30",
+      "gate": "PASS (>= 29/30)",
+      "validation_rows_file_sha256": "c9de0df7b3ab04b3bc032c49d115326d91194b7f8e5bd40cf4d759d4112553fb",
+      "label_kind": "silver",
+      "accuracy_claim": "NONE - no gold labels (>= 60 teacher-labelled samples required)",
+      "recorded_in_database": false
+    }
+  }
+}
